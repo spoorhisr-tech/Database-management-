@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Election System | Secure Voting</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="toast-container" class="toast-container"></div>
+    <div id="login-view" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-vote"><path d="m9 12 2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m11 21-7-7"/><path d="m13 21 7-7"/></svg> Election<span>Runner</span></h1>
+                <p>Login to cast your vote</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Student ID</label>
+                    <input type="text" id="std_id" placeholder="e.g. 2026001" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                <p>Default password: <strong>pass123</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard-view" class="app-container hidden">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-vote"><path d="m9 12 2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m11 21-7-7"/><path d="m13 21 7-7"/></svg> ElectionPortal</h2>
+            </div>
+            <nav>
+                <div class="nav-item active" data-tab="vote">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-square"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Vote Now
+                </div>
+                <div class="nav-item" data-tab="candidates">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Candidates
+                </div>
+                <div class="nav-item" data-tab="results">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart-3"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> Live Results
+                </div>
+                <div class="nav-item" data-tab="profile">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-circle"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg> My Profile
+                </div>
+                <div class="nav-item" data-tab="guidelines">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Guidelines
+                </div>
+                <div class="nav-item admin-only" data-tab="logs">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-history"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg> Activity Logs
+                </div>
+                <div class="nav-item admin-only" data-tab="admin">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg> Admin Panel
+                </div>
+                <div class="nav-item logout-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> Logout
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+            <div class="page-header">
+                <h1 id="page-title">Vote Now</h1>
+                <span class="status-badge" id="election-status-badge">● Loading...</span>
+            </div>
+            <div id="countdown-timer" class="countdown-timer"></div>
+            <div class="user-info">
+                <button id="theme-toggle" class="btn-icon" title="Toggle Light/Dark Mode">
+                    <svg id="theme-icon-sun" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </button>
+                <span id="user-name">Welcome, Student</span>
+            </div>
+        </header>
+
+        <!-- Phase Messages -->
+        <div id="pre-election-message" class="card hidden">
+            <div class="info-alert">
+                <h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock-3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16.5 12"/></svg> Election Has Not Started</h2>
+                <p id="election-start-notice">Please wait for the administrator to start the voting phase.</p>
+            </div>
+        </div>
+
+        <div id="ended-election-message" class="card hidden">
+            <div class="success-alert">
+                <h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flag"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg> Election Has Ended</h2>
+                <p>Voting is now closed. You can view the final results in the Results tab.</p>
+            </div>
+        </div>
+
+        <!-- Tab: Vote -->
+        <section id="vote-section" class="tab-content">
+            <!-- Filtering -->
+            <div id="filter-bar" class="filter-bar">
+                <button class="filter-btn active" data-post="all">All Positions</button>
+                <button class="filter-btn" data-post="President">President</button>
+                <button class="filter-btn" data-post="Secretary">Secretary</button>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-bar">
+                <div class="stat-card">
+                    <label>Voter Turnout</label>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="turnout-progress" style="width: 45%"></div>
+                    </div>
+                    <small id="turnout-text">Loading stats...</small>
+                </div>
+                <div class="stat-card">
+                    <label>Total Votes Cast</label>
+                    <h3 id="total-votes">0</h3>
+                </div>
+            </div>
+
+            <div class="candidate-grid" id="candidate-list"></div>
+            <div id="voted-message" class="card hidden">
+                <div class="success-alert">
+                    <h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle-2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg> Thank You!</h3>
+                    <p>Your vote has been recorded securely using our anonymous token system.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Candidates -->
+        <section id="candidates-section" class="tab-content hidden">
+            <div class="section-header">
+                <h2>Meet the Candidates</h2>
+                <p>Learn more about the individuals running for various positions.</p>
+            </div>
+            <div class="candidate-grid" id="all-candidates-list"></div>
+        </section>
+
+        <!-- Tab: Profile -->
+        <section id="profile-section" class="tab-content hidden">
+            <div class="profile-card card">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <div class="profile-title">
+                        <h2 id="profile-name">Student Name</h2>
+                        <p id="profile-id">ID: 0000000</p>
+                    </div>
+                </div>
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <label>Department</label>
+                        <span id="profile-dept">Engineering</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Voting Status</label>
+                        <span id="profile-status" class="status-tag">Not Voted</span>
+                    </div>
+                    <div class="detail-item full-width">
+                        <label>Security Token (Anonymous ID)</label>
+                        <code id="profile-token" style="font-size: 0.8rem; background: rgba(255,255,255,0.05); padding: 4px 8px; border-radius: 4px;">Loading...</code>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Guidelines -->
+        <section id="guidelines-section" class="tab-content hidden">
+            <div class="card">
+                <h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Voting Guidelines</h2>
+                <div class="guidelines-content">
+                    <div class="guide-item">
+                        <h3>1. Anonymous Token System</h3>
+                        <p>Your identity is separated from your vote using a secure, random token. Even administrators cannot link your ID to your choice.</p>
+                    </div>
+                    <div class="guide-item">
+                        <h3>2. Time-Restricted Voting</h3>
+                        <p>Voting is only permitted during the scheduled window. The system automatically locks when the deadline passes.</p>
+                    </div>
+                    <div class="guide-item">
+                        <h3>3. Audit Logs</h3>
+                        <p>All system activities are logged for security audits. Any suspicious behavior is flagged for review.</p>
+                    </div>
+                    <div class="guide-item">
+                        <h3>4. Data Integrity</h3>
+                        <p>Our database enforces strict UNIQUE constraints to ensure every student gets exactly one vote.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Logs (Admin Only) -->
+        <section id="logs-section" class="tab-content hidden">
+            <div class="card">
+                <div class="section-header">
+                    <h2>System Audit Trail</h2>
+                    <p>Detailed log of all activities within the election system.</p>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>User ID</th><th>Action</th><th>Timestamp</th><th>Details</th></tr>
+                        </thead>
+                        <tbody id="logs-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Results -->
+        <section id="results-section" class="tab-content hidden">
+            <div class="results-grid">
+                <!-- Row 1: Main Charts -->
+                <div class="card chart-card">
+                    <h2>Vote Distribution (Candidates)</h2>
+                    <div style="height: 250px;"><canvas id="resultsChart"></canvas></div>
+                </div>
+                <div class="card chart-card">
+                    <h2>Votes per Position (Bar Graph)</h2>
+                    <div style="height: 250px;"><canvas id="postChart"></canvas></div>
+                </div>
+                
+                <!-- Row 2: Analytics -->
+                <div class="card chart-card">
+                    <h2>Participation by Department</h2>
+                    <div style="height: 250px;"><canvas id="deptChart"></canvas></div>
+                </div>
+                <div class="card leaderboard">
+                    <h2>Live Leaderboard</h2>
+                    <table>
+                        <thead>
+                            <tr><th>Candidate</th><th>Post</th><th>Votes</th></tr>
+                        </thead>
+                        <tbody id="leaderboard-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Admin -->
+        <section id="admin-section" class="tab-content hidden">
+            <div class="admin-grid">
+                <div class="card">
+                    <h2>Control Election Phase</h2>
+                    <div class="form-group">
+                        <label>Election Start Time</label>
+                        <input type="datetime-local" id="election-start-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Election End Time</label>
+                        <input type="datetime-local" id="election-end-input">
+                    </div>
+                    <div class="admin-actions">
+                        <button onclick="updatePhase('pre')" class="btn btn-secondary">Set Pre-Election</button>
+                        <button onclick="updatePhase('ongoing')" class="btn btn-primary">Start Voting</button>
+                        <button onclick="updatePhase('ended')" class="btn btn-vote">End Election</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>Register New Student</h2>
+                    <form id="register-student-form">
+                        <div class="form-group">
+                            <label>Student ID</label>
+                            <input type="text" id="reg_id" required placeholder="e.g. 2026005">
+                        </div>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="reg_name" required placeholder="e.g. John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Department</label>
+                            <select id="reg_dept" class="input-area" style="height: auto; padding: 12px; margin-bottom: 10px; background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--border); border-radius: 12px; width: 100%;">
+                                <option value="CSE">CSE</option>
+                                <option value="ECE">ECE</option>
+                                <option value="ME">ME</option>
+                                <option value="CIVIL">CIVIL</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Password (Default: pass123)</label>
+                            <input type="password" id="reg_pass" placeholder="Leave empty for default">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Student</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h2>Registered Students</h2>
+                    <div style="max-height: 300px; overflow:auto;">
+                        <button id="refresh-students-btn" class="btn btn-secondary" style="margin-bottom:8px;">Refresh List</button>
+                        <table style="width:100%;">
+                            <thead>
+                                <tr><th>ID</th><th>Name</th><th>Department</th><th>Voted</th></tr>
+                            </thead>
+                            <tbody id="students-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>Add Candidate</h2>
+                    <form id="add-candidate-form">
+                        <div class="form-group"><input type="text" id="c_name" placeholder="Name" required></div>
+                        <div class="form-group"><input type="text" id="c_post" placeholder="Post (e.g. President)" required></div>
+                        <div class="form-group"><input type="text" id="c_dept" placeholder="Department" required></div>
+                        <div class="form-group"><textarea id="c_desc" placeholder="Short Description" class="input-area"></textarea></div>
+                        <button type="submit" class="btn btn-primary">Add Candidate</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "election-dbms",
+  "version": "1.0.0",
+  "description": "Election System Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.22.3",
+    "sqlite3": "^5.1.6"
+  }
+}
